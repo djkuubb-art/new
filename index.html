@@ -1,166 +1,326 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="pl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#fff7fb" />
-  <meta name="robots" content="index,follow" />
-  <meta name="facebook-domain-verification" content="7ym2yymh7jwl8sm1ounews54cpn54t" />
-  <title>RealMeetClub — Meet someone genuine</title>
-  <meta name="description" content="A warm, local-first dating landing page with native multilingual content." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="RealMeetClub" />
-  <meta property="og:title" content="RealMeetClub — Meet someone genuine" />
-  <meta property="og:description" content="A warm, local-first dating landing page with native multilingual content." />
-  <meta property="og:url" content="https://realmeetclub.com/" />
-  <meta property="og:image" content="https://realmeetclub.com/5_1_casfeq.webp?v=20260902" />
-  <meta property="og:image:secure_url" content="https://realmeetclub.com/5_1_casfeq.webp?v=20260902" />
-  <meta property="og:image:type" content="image/webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="RealMeetClub — Meet someone genuine" />
-  <meta name="twitter:description" content="A warm, local-first dating landing page with native multilingual content." />
-  <meta name="twitter:image" content="https://realmeetclub.com/5_1_casfeq.webp?v=20260902" />
-  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
-  <link rel="dns-prefetch" href="//res.cloudinary.com" />
-  <link
-    rel="preload"
-    as="image"
-    href="/pobrane%20(1).jpg?v=20260921-maria2"
-    fetchpriority="high"
-  />
-  <link rel="stylesheet" href="/styles.css?v=20260921-cta1" />
-  <link rel="stylesheet" href="/invite.css?v=20260921-cta1" />
-  <link rel="stylesheet" href="/profiles-upgrade.css?v=20260921-milf2" />
-  <link rel="stylesheet" href="/anna-events.css?v=20260921-milf1" />
-  <link rel="stylesheet" href="/voice-player.css?v=20260921-milf1" />
-  <link rel="stylesheet" href="/profile-preview.css?v=20260921-milf1" />
-  <link rel="stylesheet" href="/mobile-profile-polish.css?v=20260921-milf1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Jakub Sychowski - Marketing Afiliacyjny. Informacje o działalności, usługach i dane kontaktowe firmy w Warszawie. NIP: 5243069649.">
+  <title>Jakub Sychowski - Marketing Afiliacyjny | Informacje o firmie</title>
+  <link rel="canonical" href="https://sychowski-marketing.pl/">
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #202d3b;
+      --muted: #516071;
+      --accent: #244f70;
+      --line: #dfe5ea;
+      --surface: #f7f9fb;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-padding-top: 1.5rem;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .container {
+      width: min(100% - 3rem, 68rem);
+      margin-inline: auto;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover { text-decoration-thickness: 2px; }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+      border-radius: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset: 0.75rem auto auto 0.75rem;
+      z-index: 1;
+      padding: 0.6rem 0.9rem;
+      background: #fff;
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header { padding-top: 3.5rem; }
+
+    .eyebrow {
+      margin: 0 0 0.8rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 { line-height: 1.3; }
+
+    h1 {
+      max-width: 52rem;
+      margin: 0;
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      font-weight: 650;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .description {
+      margin: 1rem 0 2rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .site-nav { border-block: 1px solid var(--line); }
+
+    .site-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.15rem 1.5rem;
+      margin: 0;
+      padding: 0.55rem 0;
+      list-style: none;
+    }
+
+    .site-nav a {
+      display: inline-block;
+      padding-block: 0.45rem;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover { text-decoration: underline; }
+
+    main { padding-bottom: 1rem; }
+
+    section {
+      padding-block: 2.4rem;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 1.5rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      column-gap: 4rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .intro section { border: 0; }
+
+    .services {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .services li { padding-left: 0.2rem; }
+    .services li + li { margin-top: 0.55rem; }
+    .services li::marker { color: var(--accent); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 3rem;
+      margin: 0;
+    }
+
+    .contact-item { padding-block: 0.55rem; }
+
+    dt {
+      margin-bottom: 0.15rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    dd { margin: 0; }
+    address { font-style: normal; }
+    .legal-text { max-width: 54rem; }
+    .legal-text p { font-size: 0.96rem; }
+    #zastrzezenie-afiliacyjne { border-bottom: 0; }
+
+    .site-footer {
+      padding-block: 2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-name {
+      margin-bottom: 0.65rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .footer-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer-address { margin-top: 0.4rem; }
+
+    @media (max-width: 44rem) {
+      .container { width: min(100% - 2rem, 68rem); }
+      .site-header { padding-top: 2rem; }
+      .description { font-size: 1rem; }
+      .site-nav ul { column-gap: 1.1rem; }
+      .intro { display: block; border-bottom: 0; }
+      .intro section { border-bottom: 1px solid var(--line); }
+      section { padding-block: 1.8rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-details { display: block; }
+      .footer-details li + li { margin-top: 0.25rem; }
+    }
+
+    @media print {
+      body { color: #000; font-size: 10pt; }
+      .container { width: 100%; }
+      .site-header { padding-top: 0; }
+      .site-nav, .skip-link { display: none; }
+      section { padding-block: 1rem; break-inside: avoid; }
+      a { color: inherit; }
+      .site-footer { background: #fff; }
+    }
+  </style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
 
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="RealMeetClub home">
-      <span class="brand-mark" aria-hidden="true">♥</span>
-      <span>RealMeetClub</span>
-    </a>
-
-    <label class="language-picker">
-      <span class="sr-only" data-i18n="languageLabel">Language</span>
-      <span aria-hidden="true">🌐</span>
-      <select id="languageSelect" aria-label="Language"></select>
-    </label>
+  <header class="site-header container">
+    <p class="eyebrow">Informacje o działalności</p>
+    <h1>Jakub Sychowski - Marketing Afiliacyjny</h1>
+    <p class="description">Marketing afiliacyjny, promocja produktów i usług partnerów.</p>
+    <nav class="site-nav" aria-label="Sekcje strony">
+      <ul>
+        <li><a href="#o-firmie">O firmie</a></li>
+        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#polityka-prywatnosci">Polityka prywatności</a></li>
+        <li><a href="#regulamin">Regulamin</a></li>
+        <li><a href="#zastrzezenie-afiliacyjne">Zastrzeżenie afiliacyjne</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main id="top">
-    <section class="hero hero-invite shell">
-      <div class="hero-copy">
-        <div class="personal-invite">
-          <div class="invite-badge">
-            <span class="invite-icon" aria-hidden="true">✉</span>
-            <span data-i18n="inviteLabel">Personal invitation from Maria</span>
-          </div>
+  <main id="tresc" class="container">
+    <div class="intro">
+      <section id="o-firmie" aria-labelledby="o-firmie-tytul">
+        <h2 id="o-firmie-tytul">O firmie</h2>
+        <p>Prowadzę jednoosobową działalność gospodarczą w zakresie marketingu afiliacyjnego. Zajmuję się tworzeniem treści, promocją produktów i usług partnerów oraz analizą działań marketingowych.</p>
+      </section>
 
-          <h1 data-i18n="inviteTitle">Maria would like to get to know you.</h1>
-          <p class="hero-lead invite-text" data-i18n="inviteText">Open her profile and see whether you might be a good match.</p>
+      <section id="uslugi" aria-labelledby="uslugi-tytul">
+        <h2 id="uslugi-tytul">Usługi</h2>
+        <ul class="services">
+          <li>Promocja produktów i usług partnerów</li>
+          <li>Tworzenie treści marketingowych</li>
+          <li>Analiza i optymalizacja działań promocyjnych</li>
+        </ul>
+      </section>
+    </div>
 
-          <div class="invite-preview">
-            <span class="invite-avatar">
-              <img
-                src="/pobrane%20(1).jpg?v=20260921-maria2"
-                alt="Maria"
-                width="160"
-                height="160"
-                decoding="async"
-              />
-            </span>
-            <div>
-              <strong>Maria, 41</strong>
-              <p data-i18n="invitePreview">I noticed you and thought I’d say hello 😊</p>
-            </div>
-          </div>
-
-          <div class="hero-actions">
-            <a class="button button-primary js-affiliate" data-slot="hero" href="/api/go?slot=hero">
-              <span data-i18n="inviteCta">View Maria’s profile</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <p class="invite-note">
-            <span aria-hidden="true">🔒</span>
-            <span data-i18n="inviteNote">Discreet access for adults only</span>
-          </p>
+    <section id="kontakt" aria-labelledby="kontakt-tytul">
+      <h2 id="kontakt-tytul">Kontakt</h2>
+      <dl class="contact-grid">
+        <div class="contact-item">
+          <dt>Nazwa firmy</dt>
+          <dd>Jakub Sychowski - Marketing Afiliacyjny</dd>
         </div>
-      </div>
-
-      <div class="hero-visual" aria-label="Profile preview">
-        <div class="phone-card">
-          <div class="phone-top">
-            <span class="mini-brand">♥ RealMeetClub</span>
-            <span class="mini-status" data-i18n="liveNow">Live now</span>
-          </div>
-          <article class="featured-profile">
-            <img
-              src="/pobrane%20(1).jpg?v=20260921-maria2"
-              alt="Maria profile"
-              width="540"
-              height="735"
-              decoding="async"
-              fetchpriority="high"
-            />
-            <div class="profile-overlay">
-              <div>
-                <h2><span data-profile="0-name">Sofie</span>, 43</h2>
-                <p><span class="online-dot"></span><span data-profile="0-city">Copenhagen</span> · <span data-i18n="online">Online</span></p>
-              </div>
-              <button class="heart-button js-affiliate" data-slot="profile-heart" aria-label="Like profile">♥</button>
-            </div>
-          </article>
-          <div class="mini-message">
-            <span class="avatar-small">
-              <img
-                src="/pobrane%20(1).jpg?v=20260921-maria2"
-                alt=""
-                width="96"
-                height="96"
-                decoding="async"
-              />
-            </span>
-            <p><strong data-profile="1-name">Maja</strong><br><span data-i18n="messagePreview">Hi 😊 Your profile caught my attention.</span></p>
-            <span class="message-time" data-i18n="now">now</span>
-          </div>
+        <div class="contact-item">
+          <dt>Adres firmy</dt>
+          <dd><address>ul. Luciana Pavarottiego 5 lok. 30<br>03-289 Warszawa</address></dd>
         </div>
+        <div class="contact-item">
+          <dt>E-mail</dt>
+          <dd><!--email_off--><a href="mailto:kontakt@sychowski-marketing.pl">kontakt@sychowski-marketing.pl</a><!--/email_off--></dd>
+        </div>
+        <div class="contact-item">
+          <dt>Telefon</dt>
+          <dd><a href="tel:+48516539403">+48 516 539 403</a></dd>
+        </div>
+        <div class="contact-item">
+          <dt>NIP</dt>
+          <dd>5243069649</dd>
+        </div>
+        <div class="contact-item">
+          <dt>REGON</dt>
+          <dd>544378668</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="polityka-prywatnosci" aria-labelledby="prywatnosc-tytul">
+      <div class="legal-text">
+        <h2 id="prywatnosc-tytul">Polityka prywatności</h2>
+        <p>Administratorem danych jest Jakub Sychowski - Marketing Afiliacyjny, ul. Luciana Pavarottiego 5 lok. 30, 03-289 Warszawa. W sprawach dotyczących danych osobowych możesz skontaktować się pod adresem <!--email_off--><a href="mailto:kontakt@sychowski-marketing.pl">kontakt@sychowski-marketing.pl</a><!--/email_off-->.</p>
+        <p>Dane przetwarzane są w celu obsługi zapytań i komunikacji oraz realizacji obowiązków prawnych. Podanie danych jest dobrowolne. Masz prawo dostępu do swoich danych, ich poprawienia, usunięcia i ograniczenia przetwarzania, na zasadach określonych w obowiązujących przepisach.</p>
+        <p>Strona może używać plików cookie usługodawców analitycznych i reklamowych partnerów. Obecna wersja strony nie korzysta z takich narzędzi ani nie zapisuje analitycznych lub reklamowych plików cookie. Ich ewentualne uruchomienie będzie poprzedzone aktualizacją informacji oraz uzyskaniem zgody użytkownika, gdy jest ona wymagana.</p>
       </div>
     </section>
 
+    <section id="regulamin" aria-labelledby="regulamin-tytul">
+      <div class="legal-text">
+        <h2 id="regulamin-tytul">Regulamin</h2>
+        <p>Strona ma charakter informacyjny. Treści nie stanowią oferty w rozumieniu Kodeksu cywilnego ani porady finansowej, inwestycyjnej lub prawnej.</p>
+        <p>Linki afiliacyjne prowadzą do serwisów partnerów, których regulaminy obowiązują niezależnie.</p>
+      </div>
+    </section>
 
-    <section class="lean-trust shell" aria-label="Access information">
-      <span class="lean-trust-item"><span aria-hidden="true">🔒</span><strong>18+</strong><span data-i18n="adultsOnly">adults only</span></span>
-      <span class="lean-trust-item"><span aria-hidden="true">✓</span><span data-i18n="languages">quick verification</span></span>
-      <span class="lean-trust-item"><span aria-hidden="true">💬</span><span data-i18n="quickStart">messages and photos after verification</span></span>
+    <section id="zastrzezenie-afiliacyjne" aria-labelledby="afiliacja-tytul">
+      <div class="legal-text">
+        <h2 id="afiliacja-tytul">Zastrzeżenie afiliacyjne</h2>
+        <p>Strona może zawierać linki afiliacyjne, za które mogę otrzymać prowizję od partnera, bez dodatkowych kosztów dla użytkownika. Treści mają charakter informacyjny i marketingowy. Nie gwarantują uzyskania określonych wyników, przychodów ani zysków. Wyniki zależą od wielu czynników, w tym nakładu pracy, doświadczenia, budżetu i warunków rynkowych.</p>
+      </div>
     </section>
   </main>
-  <a class="mobile-sticky js-affiliate" data-slot="sticky" href="/api/go?slot=sticky"><span data-role="sticky-account-copy">Reply to Maria</span><span>→</span></a>
 
-  <dialog id="legalModal">
-    <button class="modal-close" aria-label="Close">×</button>
-    <h2 id="modalTitle"></h2>
-    <p id="modalText"></p>
-  </dialog>
-
-  <script src="/market-links.js?v=20260921-smartlang1" defer></script>
-  <script src="/quiz-test-flow.js?v=20260921-smartlang1" defer></script>
-  <script src="/app.js?v=20260921-smartlang1" defer></script>
-  <script src="/branding.js?v=20261112-age-links2" defer></script>
-  <script src="/email-transition.js?v=20260921-markets1" defer></script>
-  <script src="/modal-personal-copy.js?v=20260921-markets1" defer></script>
-  <script src="/profiles-upgrade.js" defer></script>
-  <script src="/anna-events.js?v=20260921-markets1" defer></script>
-  <script src="/voice-player.js?v=20260921-markets1" defer></script>
-  <script src="/cta-fix.js?v=20260921-markets1" defer></script>
-  <script src="/local-profile.js?v=20260921-markets1" defer></script>
-  <script src="/profile-preview.js?v=20260921-markets1" defer></script>
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-name">Jakub Sychowski - Marketing Afiliacyjny</p>
+      <ul class="footer-details">
+        <li><!--email_off--><a href="mailto:kontakt@sychowski-marketing.pl">kontakt@sychowski-marketing.pl</a><!--/email_off--></li>
+        <li><a href="tel:+48516539403">+48 516 539 403</a></li>
+        <li>NIP: 5243069649</li>
+        <li>REGON: 544378668</li>
+      </ul>
+      <address class="footer-address">ul. Luciana Pavarottiego 5 lok. 30, 03-289 Warszawa</address>
+    </div>
+  </footer>
 </body>
 </html>
