@@ -67,61 +67,61 @@ const esc = (value = '') => String(value)
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&#39;');
 
-export async function onRequest({ request, params }) {
+export async function onRequest({ request, params, env }) {
   const market = String(params.market || '').toLowerCase();
-  const profile = String(params.profile || '').toLowerCase();
-  const title = TITLES[market];
+  const title = Object.prototype.hasOwnProperty.call(TITLES, market) ? TITLES[market] : null;
 
-  if (!title || profile !== `maria${market}`) {
-    const fallbackMarket = TITLES[market] ? market : 'uk';
-    return Response.redirect(new URL(`/${fallbackMarket}/post`, request.url), 302);
+  if (!title) {
+    return Response.redirect(new URL('/uk/post', request.url), 302);
   }
 
   const requestUrl = new URL(request.url);
-  const canonical = `${requestUrl.origin}/${market}/profile/${profile}`;
-  const target = `/${market}/post`;
+  const canonical = `${requestUrl.origin}${requestUrl.pathname}`;
   const lang = HTML_LANG[market] || 'en';
   const locale = LOCALES[market] || 'en_GB';
   const dir = market === 'il' ? 'rtl' : 'ltr';
 
-  const html = `<!doctype html>
-<html lang="${esc(lang)}" dir="${dir}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,follow,noarchive">
-  <title>${esc(title)}</title>
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="RealMeetClub">
-  <meta property="og:title" content="${esc(title)}">
-  <meta property="og:url" content="${esc(canonical)}">
-  <meta property="og:locale" content="${esc(locale)}">
-  <meta property="og:image" content="${IMAGE}">
-  <meta property="og:image:secure_url" content="${IMAGE}">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Maria">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${esc(title)}">
-  <meta name="twitter:image" content="${IMAGE}">
-</head>
-<body>
-  <p><a href="${esc(target)}">${esc(title)}</a></p>
-  <script>
-    (function () {
-      var suffix = window.location.search + window.location.hash;
-      window.location.replace(${JSON.stringify(target)} + suffix);
-    }());
-  </script>
-</body>
-</html>`;
+  // Serve the same landing page for any profile suffix while preserving its URL
+  // and the localized social preview used by existing /profile/mariaXX links.
+  const page = await env.ASSETS.fetch(new Request(new URL('/', request.url), request));
+  if (page.status !== 200) return page;
 
-  return new Response(html, {
-    status: 200,
-    headers: {
-      'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=600',
-      'Cloudflare-CDN-Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
-      'X-Robots-Tag': 'noindex, follow, noarchive'
-    }
+  const headers = new Headers(page.headers);
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  headers.set('Cache-Control', 'private, no-store, no-cache, max-age=0, must-revalidate');
+  headers.set('CDN-Cache-Control', 'no-store');
+  headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+  headers.set('X-Robots-Tag', 'noindex, follow, noarchive');
+  headers.delete('Content-Length');
+  headers.delete('ETag');
+
+  const meta = (content) => ({
+    element(element) { element.setAttribute('content', content); }
   });
+
+  return new HTMLRewriter()
+    .on('html', {
+      element(element) {
+        element.setAttribute('lang', lang);
+        element.setAttribute('dir', dir);
+      }
+    })
+    .on('title', { element(element) { element.setInnerContent(title); } })
+    .on('meta[name="robots"]', meta('noindex,follow,noarchive'))
+    .on('meta[name="description"]', meta(title))
+    .on('meta[property="og:title"]', meta(title))
+    .on('meta[property="og:description"]', meta(title))
+    .on('meta[property="og:url"]', meta(canonical))
+    .on('meta[property="og:image"]', meta(IMAGE))
+    .on('meta[property="og:image:secure_url"]', meta(IMAGE))
+    .on('meta[property="og:image:type"]', meta('image/jpeg'))
+    .on('meta[name="twitter:title"]', meta(title))
+    .on('meta[name="twitter:description"]', meta(title))
+    .on('meta[name="twitter:image"]', meta(IMAGE))
+    .on('head', {
+      element(element) {
+        element.append(`<meta property="og:locale" content="${esc(locale)}"><meta property="og:image:alt" content="Maria">`, { html: true });
+      }
+    })
+    .transform(new Response(page.body, { status: 200, headers }));
 }

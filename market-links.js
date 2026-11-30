@@ -10,11 +10,10 @@
   };
 
   const VALID_SOURCES = new Set(['post', 'reel', 'story', 'comment']);
-  const MULTILINGUAL_AUTO_MARKETS = new Set(['be', 'ch', 'ca']);
   const AU_TEST_PROFILES = new Set(['natalie', 'melissa', 'rachel', 'claire']);
   const parts = location.pathname.toLowerCase().split('/').filter(Boolean);
   const market = parts[0] || '';
-  const locale = MARKET_LOCALE[market];
+  const locale = Object.prototype.hasOwnProperty.call(MARKET_LOCALE, market) ? MARKET_LOCALE[market] : null;
   if (!locale) return;
 
   const params = new URLSearchParams(location.search);
@@ -30,27 +29,6 @@
     sessionStorage.setItem('rmc-market', market);
     sessionStorage.setItem('rmc-source', source);
   } catch (_) {}
-
-  const url = new URL(location.href);
-  const hadLang = url.searchParams.has('lang');
-  if (!hadLang && !MULTILINGUAL_AUTO_MARKETS.has(market)) {
-    url.searchParams.set('lang', locale);
-    history.replaceState(history.state, '', `${url.pathname}${url.search}${url.hash}`);
-
-    const cleanInjectedLang = () => {
-      const cleanUrl = new URL(location.href);
-      if (cleanUrl.searchParams.get('lang') !== locale) return;
-      cleanUrl.searchParams.delete('lang');
-      const query = cleanUrl.searchParams.toString();
-      history.replaceState(history.state, '', `${cleanUrl.pathname}${query ? `?${query}` : ''}${cleanUrl.hash}`);
-    };
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => window.setTimeout(cleanInjectedLang, 0), { once: true });
-    } else {
-      window.setTimeout(cleanInjectedLang, 0);
-    }
-  }
 
   if (market === 'au' && AU_TEST_PROFILES.has(profileKey)) {
     const loadProfileTest = () => {

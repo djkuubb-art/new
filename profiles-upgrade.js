@@ -95,6 +95,9 @@
   };
 
   const detectInitialLocale = async () => {
+    const marketLocale = normaliseLocale(window.__rmcMarketContext?.locale);
+    if (marketLocale) return marketLocale;
+
     const queryLocale = normaliseLocale(new URLSearchParams(location.search).get('lang'));
     if (queryLocale) return queryLocale;
 

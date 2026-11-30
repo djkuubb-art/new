@@ -642,6 +642,10 @@ function updateAffiliateLinks() {
 }
 
 async function detectInitialLocale() {
+  // A country URL selects its language regardless of the suffix, saved choice or IP.
+  const marketLocale = normaliseLocale(window.__rmcMarketContext?.locale);
+  if (marketLocale) return { code: marketLocale, persist: false };
+
   const queryLocale = normaliseLocale(new URLSearchParams(location.search).get('lang'));
   if (queryLocale) return { code: queryLocale, persist: false };
 
@@ -688,5 +692,5 @@ modal.addEventListener('click', (event) => {
 });
 
 renderSelect();
-setLocale(normaliseLocale(navigator.language) || 'en-GB');
+setLocale(normaliseLocale(window.__rmcMarketContext?.locale) || normaliseLocale(navigator.language) || 'en-GB');
 detectInitialLocale().then(({ code, persist }) => setLocale(code, { persist }));

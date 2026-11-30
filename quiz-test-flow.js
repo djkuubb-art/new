@@ -183,15 +183,16 @@
     }, 1600);
   };
 
+  const marketLocale = normaliseLocale(window.__rmcMarketContext?.locale);
   const queryLocale = normaliseLocale(new URLSearchParams(location.search).get('lang'));
   let storedLocale = null;
   try {
     storedLocale = normaliseLocale(localStorage.getItem('heartmatch-language'));
   } catch (_) {}
 
-  if (queryLocale || storedLocale) {
-    // Explicit URL/manual language remains intentional and keeps priority.
-    waitForLocale(queryLocale || storedLocale);
+  if (marketLocale || queryLocale || storedLocale) {
+    // Match app.js: country paths take priority, then explicit/manual language.
+    waitForLocale(marketLocale || queryLocale || storedLocale);
   } else {
     geoResponsePromise
       .then((response) => response.clone().json())

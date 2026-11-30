@@ -1,4 +1,82 @@
-# Match Vercel rewrites for social campaign URLs while keeping the browser URL unchanged.
+# Serve the country landing page without changing the requested URL.
+# Keep this list in sync with MARKET_LOCALE in market-links.js.
+# Explicit base routes precede wildcard routes; APIs and root assets are unaffected.
+/uk / 200
+/gb / 200
+/ie / 200
+/au / 200
+/nz / 200
+/us / 200
+/ca / 200
+/sg / 200
+/de / 200
+/at / 200
+/ch / 200
+/nl / 200
+/be / 200
+/fr / 200
+/it / 200
+/es / 200
+/pt / 200
+/pl / 200
+/se / 200
+/no / 200
+/dk / 200
+/fi / 200
+/gr / 200
+/cy / 200
+/hr / 200
+/si / 200
+/sk / 200
+/cz / 200
+/hu / 200
+/bg / 200
+/ro / 200
+/ee / 200
+/lt / 200
+/lv / 200
+/ua / 200
+/il / 200
+
+# Any suffix, including multiple path segments, selects the same country.
+/uk/* / 200
+/gb/* / 200
+/ie/* / 200
+/au/* / 200
+/nz/* / 200
+/us/* / 200
+/ca/* / 200
+/sg/* / 200
+/de/* / 200
+/at/* / 200
+/ch/* / 200
+/nl/* / 200
+/be/* / 200
+/fr/* / 200
+/it/* / 200
+/es/* / 200
+/pt/* / 200
+/pl/* / 200
+/se/* / 200
+/no/* / 200
+/dk/* / 200
+/fi/* / 200
+/gr/* / 200
+/cy/* / 200
+/hr/* / 200
+/si/* / 200
+/sk/* / 200
+/cz/* / 200
+/hu/* / 200
+/bg/* / 200
+/ro/* / 200
+/ee/* / 200
+/lt/* / 200
+/lv/* / 200
+/ua/* / 200
+/il/* / 200
+
+# Existing campaign routes for other market identifiers.
 /:market/post / 200
 /:market/reel / 200
 /:market/story / 200
