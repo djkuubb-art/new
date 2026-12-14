@@ -13,7 +13,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
 ROOT = Path(__file__).resolve().parents[1]
-IMAGE = "https://realmeetclub.com/pobrane%20(1).jpg?v=20260921-maria4"
+IMAGE = "https://realmeetclub.com/social-preview-20261214.jpg"
+PREVIEW_IMAGE_SHA256 = "c3b54d4c68dbe7a83e4630f66183d38088efbb8ae0b797890706438d0d2472fe"
 IMAGE_SHA256 = "bc25c7e317ee399aa15f1f5a0d6212326a05c7e8886b422d61a42e71ddb184d5"
 MARKETS = {
     "uk": ("en-GB", "en_GB"), "gb": ("en-GB", "en_GB"),
@@ -110,8 +111,8 @@ class SocialPreviewTests(unittest.TestCase):
         for key in ["og:image", "og:image:secure_url", "twitter:image"]:
             self.assertEqual(parsed.meta[key], [IMAGE])
         self.assertEqual(parsed.meta["og:image:type"], ["image/jpeg"])
-        self.assertEqual(parsed.meta["og:image:width"], ["1152"])
-        self.assertEqual(parsed.meta["og:image:height"], ["1728"])
+        self.assertEqual(parsed.meta["og:image:width"], ["1280"])
+        self.assertEqual(parsed.meta["og:image:height"], ["1920"])
         self.assertEqual(len(parsed.meta["og:image:alt"]), 1)
         self.assertTrue(parsed.meta["og:image:alt"][0])
         self.assertNotIn("maria", parsed.meta["og:image:alt"][0].lower())
@@ -138,7 +139,24 @@ class SocialPreviewTests(unittest.TestCase):
             with self.subTest(host=host, path=path):
                 self.assert_preview(path, market, title, host)
 
+    def test_root_preview(self):
+        for host in ["realmeetclub.com", "flirt-messenger.com", "singlescorner.site"]:
+            with self.subTest(host=host):
+                status, headers, body = self.get("/", host)
+                self.assertEqual(status, 200)
+                parsed = Head(body.decode("utf-8"))
+                for key in ["og:image", "og:image:secure_url", "twitter:image"]:
+                    self.assertEqual(parsed.meta[key], [IMAGE])
+                self.assertEqual(parsed.meta["og:image:type"], ["image/jpeg"])
+                self.assertEqual(parsed.meta["og:image:width"], ["1280"])
+                self.assertEqual(parsed.meta["og:image:height"], ["1920"])
+                self.assertEqual(body.decode("utf-8").split("<body>", 1)[1], self.source_body)
+
     def test_static_assets_apis_and_legacy_fallback(self):
+        status, headers, body = self.get("/social-preview-20261214.jpg")
+        self.assertEqual(status, 200)
+        self.assertIn("image/jpeg", headers["Content-Type"])
+        self.assertEqual(hashlib.sha256(body).hexdigest(), PREVIEW_IMAGE_SHA256)
         status, headers, body = self.get("/pobrane%20(1).jpg?v=20260921-maria4")
         self.assertEqual(status, 200)
         self.assertIn("image/jpeg", headers["Content-Type"])
